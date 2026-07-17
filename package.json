@@ -2,7 +2,7 @@
   "name": "digonto-nexus",
   "version": "1.0.0",
   "private": true,
-  "description": "Digonto Nexus \u2014 Building AI-Powered Software for Modern Businesses.",
+  "description": "Digonto Nexus — Building AI-Powered Software for Modern Businesses.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -12,7 +12,7 @@
     "seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
-    "next": "15.1.0",
+    "next": "15.1.11",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "typescript": "5.7.2",
