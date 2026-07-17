@@ -7,14 +7,23 @@ import { ApplicationForm } from "@/components/features/careers/application-form"
 import { JsonLd } from "@/components/shared/json-ld";
 import { getOpenJobs, getJobBySlug } from "@/lib/fetchers/careers";
 import { buildMetadata, jobPostingJsonLd } from "@/lib/seo";
-import { employmentTypeLabel, workModeLabel, formatSalaryRange, formatDate } from "@/lib/utils";
+import {
+  employmentTypeLabel,
+  workModeLabel,
+  formatSalaryRange,
+  formatDate,
+} from "@/lib/utils";
 
 export async function generateStaticParams() {
   const jobs = await getOpenJobs();
   return jobs.map((j) => ({ slug: j.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const job = await getJobBySlug(slug);
   if (!job) return {};
@@ -22,16 +31,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: job.title,
     description: job.description,
     path: `/careers/${job.slug}`,
-    seo: job.seo,
   });
 }
 
-export default async function CareerDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function CareerDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const job = await getJobBySlug(slug);
   if (!job || job.status !== "open") notFound();
 
-  const salary = formatSalaryRange(job.salaryRange?.min, job.salaryRange?.max, job.salaryRange?.currency);
+  const salary = formatSalaryRange(
+    job.salaryRange?.min,
+    job.salaryRange?.max,
+    job.salaryRange?.currency,
+  );
 
   return (
     <div className="container-nexus py-16">
@@ -63,23 +79,42 @@ export default async function CareerDetailPage({ params }: { params: Promise<{ s
             <Badge variant="secondary">{job.department}</Badge>
             <Badge variant="outline">{workModeLabel(job.workMode)}</Badge>
           </div>
-          <h1 className="mt-4 text-h1 font-semibold tracking-tight">{job.title}</h1>
+          <h1 className="mt-4 text-h1 font-semibold tracking-tight">
+            {job.title}
+          </h1>
           <div className="mt-4 flex flex-wrap gap-5 text-sm text-muted-foreground">
-            <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4" /> {job.location}</span>
-            <span className="flex items-center gap-1.5"><Briefcase className="h-4 w-4" /> {employmentTypeLabel(job.employmentType)}</span>
-            <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> {job.experienceLevel}</span>
-            <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /> Posted {formatDate(job.postedAt)}</span>
+            <span className="flex items-center gap-1.5">
+              <MapPin className="h-4 w-4" /> {job.location}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Briefcase className="h-4 w-4" />{" "}
+              {employmentTypeLabel(job.employmentType)}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Clock className="h-4 w-4" /> {job.experienceLevel}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Calendar className="h-4 w-4" /> Posted {formatDate(job.postedAt)}
+            </span>
           </div>
-          {salary && <p className="mt-4 font-mono text-lg font-semibold text-primary">{salary} / year</p>}
+          {salary && (
+            <p className="mt-4 font-mono text-lg font-semibold text-primary">
+              {salary} / year
+            </p>
+          )}
 
           <div className="mt-10 flex flex-col gap-10">
             <div>
               <h2 className="text-h4 font-semibold">About the role</h2>
-              <p className="mt-3 leading-relaxed text-foreground/90">{job.description}</p>
+              <p className="mt-3 leading-relaxed text-foreground/90">
+                {job.description}
+              </p>
             </div>
             <JobList title="Responsibilities" items={job.responsibilities} />
             <JobList title="Requirements" items={job.requirements} />
-            {job.niceToHave.length > 0 && <JobList title="Nice to Have" items={job.niceToHave} />}
+            {job.niceToHave.length > 0 && (
+              <JobList title="Nice to Have" items={job.niceToHave} />
+            )}
           </div>
         </div>
 
@@ -97,7 +132,10 @@ function JobList({ title, items }: { title: string; items: string[] }) {
       <h2 className="text-h4 font-semibold">{title}</h2>
       <ul className="mt-3 flex flex-col gap-2">
         {items.map((item) => (
-          <li key={item} className="flex items-start gap-2.5 text-sm text-foreground/90">
+          <li
+            key={item}
+            className="flex items-start gap-2.5 text-sm text-foreground/90"
+          >
             <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
             {item}
           </li>

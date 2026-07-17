@@ -8,7 +8,13 @@ import { Logo } from "@/components/shared/logo";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { MobileNav } from "@/components/shared/mobile-nav";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { NAV_LINKS } from "@/lib/constants";
 import { useScrollPosition } from "@/hooks/use-scroll-position";
 import { cn } from "@/lib/utils";
@@ -22,22 +28,36 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-40 w-full transition-all duration-300",
-        scrolled ? "border-b border-border bg-background/80 backdrop-blur-lg" : "border-b border-transparent bg-transparent"
+        scrolled
+          ? "border-b border-border bg-background/80 backdrop-blur-lg"
+          : "border-b border-transparent bg-transparent",
       )}
     >
       <div className="container-nexus flex h-16 items-center justify-between">
         <Logo />
 
-        <nav className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setOpenMenu(null)}>
+        <nav
+          className="hidden items-center gap-1 lg:flex"
+          onMouseLeave={() => setOpenMenu(null)}
+        >
           {NAV_LINKS.map((link) => {
-            const active = pathname === link.href || pathname.startsWith(link.href + "/");
+            const active =
+              pathname === link.href || pathname.startsWith(link.href + "/");
             return (
-              <div key={link.label} className="relative" onMouseEnter={() => setOpenMenu(link.children ? link.label : null)}>
+              <div
+                key={link.label}
+                className="relative"
+                onMouseEnter={() =>
+                  setOpenMenu(
+                    "children" in link && link.children ? link.label : null,
+                  )
+                }
+              >
                 <Link
                   href={link.href}
                   className={cn(
                     "flex items-center gap-1 rounded-md px-3.5 py-2 text-sm font-medium transition-colors hover:text-primary",
-                    active ? "text-primary" : "text-foreground/80"
+                    active ? "text-primary" : "text-foreground/80",
                   )}
                 >
                   {link.label}
@@ -60,7 +80,9 @@ export function Header() {
                             className="block rounded-lg p-3 transition-colors hover:bg-secondary"
                           >
                             <p className="text-sm font-medium">{child.label}</p>
-                            <p className="mt-0.5 text-xs text-muted-foreground">{child.description}</p>
+                            <p className="mt-0.5 text-xs text-muted-foreground">
+                              {child.description}
+                            </p>
                           </Link>
                         ))}
                       </div>
@@ -79,7 +101,12 @@ export function Header() {
           </Button>
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                aria-label="Open menu"
+              >
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>

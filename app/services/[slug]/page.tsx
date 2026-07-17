@@ -12,7 +12,11 @@ export async function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) return {};
@@ -20,16 +24,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: service.title,
     description: service.summary,
     path: `/services/${service.slug}`,
-    seo: service.seo,
   });
 }
 
-export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ServiceDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) notFound();
 
-  const Icon = (Icons as unknown as Record<string, Icons.LucideIcon>)[service.icon] ?? Icons.Sparkles;
+  const Icon =
+    (Icons as unknown as Record<string, Icons.LucideIcon>)[service.icon] ??
+    Icons.Sparkles;
 
   return (
     <div className="container-nexus py-16">
@@ -46,15 +55,23 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <Icon className="h-7 w-7" />
           </span>
-          <h1 className="mt-6 text-h1 font-semibold tracking-tight">{service.title}</h1>
-          <p className="mt-4 text-body-lg text-muted-foreground">{service.summary}</p>
+          <h1 className="mt-6 text-h1 font-semibold tracking-tight">
+            {service.title}
+          </h1>
+          <p className="mt-4 text-body-lg text-muted-foreground">
+            {service.summary}
+          </p>
           <div className="mt-8 prose-nexus">
-            <p className="leading-relaxed text-foreground/90">{service.description}</p>
+            <p className="leading-relaxed text-foreground/90">
+              {service.description}
+            </p>
           </div>
         </div>
 
         <aside className="h-fit rounded-xl border border-border bg-card p-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">What you get</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            What you get
+          </p>
           <ul className="mt-4 flex flex-col gap-3">
             {service.deliverables.map((item) => (
               <li key={item} className="flex items-start gap-2.5 text-sm">
