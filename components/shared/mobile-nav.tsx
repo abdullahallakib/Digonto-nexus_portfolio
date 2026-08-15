@@ -26,7 +26,7 @@ export function MobileNav() {
       ))}
       <motion.div variants={staggerItem} className="mt-4 px-3">
         <Button asChild className="w-full">
-          <Link href="/contact">Contact Us</Link>
+          <Link href="/contact">Let&rsquo;s Talk</Link>
         </Button>
       </motion.div>
     </motion.nav>

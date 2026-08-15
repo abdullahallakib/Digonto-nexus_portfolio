@@ -29,7 +29,7 @@
   --input: oklch(0.9 0.005 264);
   --ring: oklch(0.51 0.19 264);
 
-  --radius: 0.625rem;
+  --radius: 0.875rem;
   --font-sans: "Geist Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
 }
@@ -99,6 +99,7 @@
   --text-h2: clamp(1.5rem, 2.5vw, 2.25rem);
   --text-h3: clamp(1.25rem, 1.75vw, 1.5rem);
   --text-h4: 1.125rem;
+  --text-body-lg: clamp(1.0625rem, 1.25vw, 1.25rem);
 
   --animate-marquee: marquee 32s linear infinite;
   --animate-fade-in: fade-in 0.6s ease-out;
@@ -163,9 +164,19 @@
     @apply mt-1.5;
   }
   .bg-gradient-mesh {
-    background-image: radial-gradient(circle at 20% 20%, color-mix(in oklch, var(--primary) 25%, transparent), transparent 45%),
-      radial-gradient(circle at 80% 30%, color-mix(in oklch, var(--accent) 22%, transparent), transparent 50%),
-      radial-gradient(circle at 50% 90%, color-mix(in oklch, var(--primary) 15%, transparent), transparent 45%);
+    background-image: radial-gradient(circle at 20% 20%, color-mix(in oklch, var(--primary) 18%, transparent), transparent 45%),
+      radial-gradient(circle at 80% 30%, color-mix(in oklch, var(--accent) 16%, transparent), transparent 50%),
+      radial-gradient(circle at 50% 90%, color-mix(in oklch, var(--primary) 11%, transparent), transparent 45%);
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5;
+  }
+  .perspective-dashboard {
+    perspective: 1600px;
   }
 }
 

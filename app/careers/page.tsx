@@ -29,7 +29,7 @@ export default async function CareersPage() {
       <div className="mt-6 max-w-2xl">
         <h1 className="text-h1 font-semibold tracking-tight">Careers</h1>
         <p className="mt-4 text-muted-foreground">
-          We're a remote-first team of engineers, designers, and AI specialists building production systems for real
+          We&apos;re a remote-first team of engineers, designers, and AI specialists building production systems for real
           businesses. {jobs.length} roles open right now.
         </p>
       </div>

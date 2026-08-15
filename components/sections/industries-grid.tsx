@@ -19,7 +19,7 @@ export function IndustriesGrid({ industries }: { industries: Industry[] }) {
           <motion.div
             key={industry.id}
             variants={staggerItem}
-            className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6"
+            className="card-hover flex flex-col gap-3 rounded-xl border border-border bg-card p-6"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
               <Icon className="h-5 w-5" />

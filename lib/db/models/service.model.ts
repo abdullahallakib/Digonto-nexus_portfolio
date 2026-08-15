@@ -11,6 +11,7 @@ export interface ServiceDocument extends Document {
   deliverables: string[];
   order: number;
   status: StatusValue;
+  seo?: Record<string, unknown>;
 }
 
 const ServiceSchema = new Schema<ServiceDocument>(

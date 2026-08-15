@@ -20,7 +20,7 @@ export default async function PortfolioPage() {
       <div className="mt-6 max-w-2xl">
         <h1 className="text-h1 font-semibold tracking-tight">Portfolio</h1>
         <p className="mt-4 text-muted-foreground">
-          {projects.length} products we've engineered end to end — architecture, build, and production deployment.
+          {projects.length} products we&apos;ve engineered end to end — architecture, build, and production deployment.
         </p>
       </div>
       <div className="mt-12">

@@ -5,7 +5,13 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.digontonexus.com";
 export const CONTACT_EMAIL = "digontonexus.team@gmail.com";
 
-export const NAV_LINKS = [
+export interface NavLink {
+  label: string;
+  href: string;
+  children?: { label: string; href: string; description: string }[];
+}
+
+export const NAV_LINKS: NavLink[] = [
   { label: "Solutions", href: "/solutions" },
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
@@ -28,7 +34,7 @@ export const NAV_LINKS = [
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Careers", href: "/careers" },
-] as const;
+];
 
 export const FOOTER_LINKS = {
   company: [

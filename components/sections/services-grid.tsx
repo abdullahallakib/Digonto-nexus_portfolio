@@ -22,7 +22,7 @@ export function ServicesGrid({ services, showAll = false }: { services: Service[
           <motion.div key={service.id} variants={staggerItem}>
             <Link
               href={`/services/${service.slug}`}
-              className="group flex h-full flex-col gap-4 rounded-xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
+              className="card-hover group flex h-full flex-col gap-4 rounded-xl border border-border bg-card p-6"
             >
               <div className="flex items-center justify-between">
                 <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">

@@ -63,6 +63,7 @@ export interface CaseStudy extends BaseContent {
   solution: string;
   results: CaseStudyMetric[];
   techStack: string[];
+  gallery?: string[];
   timeline?: string;
   testimonial?: {
     quote: string;

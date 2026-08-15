@@ -29,15 +29,15 @@ export function Header() {
       className={cn(
         "sticky top-0 z-40 w-full transition-all duration-300",
         scrolled
-          ? "border-b border-border bg-background/80 backdrop-blur-lg"
-          : "border-b border-transparent bg-transparent",
+          ? "border-b border-border bg-background/75 py-2 backdrop-blur-lg"
+          : "border-b border-transparent bg-transparent py-4",
       )}
     >
-      <div className="container-nexus flex h-16 items-center justify-between">
+      <div className="container-nexus flex h-12 items-center justify-between">
         <Logo />
 
         <nav
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-0.5 rounded-full border border-border/60 bg-card/40 p-1 backdrop-blur-sm lg:flex"
           onMouseLeave={() => setOpenMenu(null)}
         >
           {NAV_LINKS.map((link) => {
@@ -48,16 +48,14 @@ export function Header() {
                 key={link.label}
                 className="relative"
                 onMouseEnter={() =>
-                  setOpenMenu(
-                    "children" in link && link.children ? link.label : null,
-                  )
+                  setOpenMenu(link.children ? link.label : null)
                 }
               >
                 <Link
                   href={link.href}
                   className={cn(
-                    "flex items-center gap-1 rounded-md px-3.5 py-2 text-sm font-medium transition-colors hover:text-primary",
-                    active ? "text-primary" : "text-foreground/80",
+                    "flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors hover:text-primary",
+                    active ? "bg-secondary text-primary" : "text-foreground/75",
                   )}
                 >
                   {link.label}
@@ -97,7 +95,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="/contact">Contact Us</Link>
+            <Link href="/contact">Let&rsquo;s Talk</Link>
           </Button>
           <Sheet>
             <SheetTrigger asChild>

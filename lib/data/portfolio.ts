@@ -1,5 +1,259 @@
 import type { PortfolioProject } from "@/types/content";
 
+const authorReal = {
+  id: "p1",
+  name: "Md. Abdullah",
+  slug: "md-abdullah",
+  title: "Co-Founder & Lead Software Engineer, AI & Systems",
+  avatar: "/images/team/md-abdullah.jpeg",
+};
+
+export const portfolioProjects: PortfolioProject[] = [
+  {
+    kind: "portfolio",
+    id: "w3",
+    title: "GradeSync — School Management System",
+    slug: "gradesync-school-management-system",
+    excerpt: "A full-featured, multi-role school management platform with real-time scheduling, built on Next.js 15, Prisma, and PostgreSQL.",
+    coverImage: "/images/portfolio/gradesync.jpg",
+    gallery: ["/images/portfolio/gradesync.jpg"],
+    author: authorReal,
+    categories: [{ id: "cat-saas", name: "SaaS Development", slug: "saas-development" }],
+    tags: [{ id: "tag-education", name: "Education", slug: "education" }, { id: "tag-nextjs", name: "Next.js", slug: "nextjs" }],
+    status: "published",
+    featured: true,
+    publishedAt: "2026-08-15T00:00:00.000Z",
+    description:
+      "GradeSync is a responsive school management web application built with Next.js 15, TypeScript, and Tailwind CSS, managing academic workflows across four roles — Admin, Teacher, Student, and Parent.",
+    businessProblem:
+      "Built to practice a realistic multi-tenant, multi-role SaaS shape: role-based auth, relational data modeling, and a real CI/CD pipeline, using a school's academic operations as the domain.",
+    solution:
+      "Built secure multi-role authentication with Clerk, a relational data model in PostgreSQL (hosted on Neon) via Prisma ORM, and real-time weekly schedules using react-big-calendar — with each role (Admin, Teacher, Student, Parent) getting its own dashboard. Shipped with a GitHub Actions CI/CD pipeline for automated checks and deployment.",
+    features: [
+      "Secure multi-role authentication (Admin, Teacher, Student, Parent) via Clerk",
+      "Admin control over teachers, students, classes, subjects, lessons, and exams",
+      "Weekly interactive schedule via react-big-calendar",
+      "Assignments, exams, attendance, and results tracking per role",
+      "Parent dashboard for monitoring their children's academic activity",
+      "GitHub Actions CI/CD pipeline for automated deployment",
+    ],
+    architecture: ["Next.js 15 (App Router)", "Prisma ORM", "PostgreSQL (Neon)", "Clerk Auth", "GitHub Actions CI/CD"],
+    techStack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Clerk", "Tailwind CSS"],
+    businessValue: [],
+    industry: "Education",
+    liveUrl: "https://grade-sync-school.vercel.app",
+    githubUrl: "https://github.com/abdullahallakib/School-Management-System",
+  },
+  {
+    kind: "portfolio",
+    id: "w7",
+    title: "AI-Powered Healthcare",
+    slug: "ai-powered-healthcare",
+    excerpt: "An AI-driven healthcare platform aimed at making intelligent, accessible, and equitable care available to everyone.",
+    coverImage: "/images/portfolio/ai-powered-healthcare.jpg",
+    gallery: ["/images/portfolio/ai-powered-healthcare.jpg"],
+    author: authorReal,
+    categories: [{ id: "cat-ai", name: "AI Development", slug: "ai-development" }],
+    tags: [{ id: "tag-healthcare", name: "Healthcare", slug: "healthcare" }, { id: "tag-ai", name: "Artificial Intelligence", slug: "artificial-intelligence" }],
+    status: "published",
+    featured: true,
+    publishedAt: "2026-08-15T00:00:00.000Z",
+    description:
+      "AI-Powered Healthcare is a platform exploring how AI can bridge gaps in care access — bringing intelligent, accessible, and equitable healthcare tools within reach.",
+    businessProblem:
+      "Built to practice applying AI to a domain where access and equity are real, persistent problems — not just a chatbot demo, but a product-shaped approach to the question.",
+    solution:
+      "Built a healthcare-focused web platform with an AI-driven interface for guiding users toward the right care and information, designed around accessibility and clarity for a non-technical audience.",
+    features: [
+      "AI-driven guidance interface",
+      "Accessibility-first design for a non-technical audience",
+      "Responsive, production-deployed web app",
+    ],
+    architecture: ["Web application deployed on Vercel"],
+    techStack: ["Next.js"],
+    businessValue: [],
+    industry: "Healthcare",
+    liveUrl: "https://ai-powered-healthcare-one.vercel.app",
+    githubUrl: "https://github.com/abdullahallakib/ai-powered-healthcare",
+  },
+  {
+    kind: "portfolio",
+    id: "w1",
+    title: "Travel Website",
+    slug: "travel-website",
+    excerpt: "A responsive travel planning and booking website built with Next.js and Tailwind CSS.",
+    coverImage: "/images/portfolio/travel-website.jpg",
+    gallery: ["/images/portfolio/travel-website.jpg"],
+    author: authorReal,
+    categories: [{ id: "cat-web", name: "Web Development", slug: "web-development" }],
+    tags: [{ id: "tag-travel", name: "Travel & Booking", slug: "travel-booking" }, { id: "tag-nextjs", name: "Next.js", slug: "nextjs" }],
+    status: "published",
+    featured: true,
+    publishedAt: "2026-08-15T00:00:00.000Z",
+    description:
+      "A fully responsive travel website built with Next.js and Tailwind CSS, covering the core flow of a travel planning product — from browsing destinations to submitting a booking request.",
+    businessProblem:
+      "Built as a practical, end-to-end build of a common product shape (marketing pages + auth + a multi-step booking flow) rather than for a specific client.",
+    solution:
+      "Implemented a sticky responsive navigation, a hero/landing experience, a booking flow (dates, destination, traveler count, and a booking summary), a contact form with validation, and user authentication — all in the Next.js App Router with Tailwind CSS.",
+    features: [
+      "Responsive sticky navigation with a collapsible mobile menu",
+      "Hero section with a clear call-to-action",
+      "Multi-step booking flow: destination, dates, traveler count, summary",
+      "Contact form with field validation and success/error states",
+      "User authentication (login / signup)",
+      "Customizable, theme-aware styling",
+    ],
+    architecture: ["Next.js (App Router)", "Tailwind CSS", "Client-side form validation"],
+    techStack: ["Next.js", "Tailwind CSS"],
+    businessValue: [],
+    industry: "Travel",
+    liveUrl: "https://travelapp-digontonexus.vercel.app",
+    githubUrl: "https://github.com/abdullahallakib/Travel-Website-Nextjs",
+  },
+  {
+    kind: "portfolio",
+    id: "w2",
+    title: "Fashion Corner E-commerce",
+    slug: "fashion-corner-ecommerce",
+    excerpt: "A fullstack Next.js e-commerce store with an admin dashboard, Cloudinary-backed product images, and Stripe/PayPal checkout.",
+    coverImage: "/images/portfolio/fashion-corner.jpg",
+    gallery: ["/images/portfolio/fashion-corner.jpg"],
+    author: authorReal,
+    categories: [{ id: "cat-ecom", name: "E-commerce", slug: "ecommerce" }],
+    tags: [{ id: "tag-nextjs", name: "Next.js", slug: "nextjs" }, { id: "tag-fullstack", name: "Full-Stack", slug: "full-stack" }],
+    status: "published",
+    featured: false,
+    publishedAt: "2026-08-15T00:00:00.000Z",
+    description:
+      "FashionCorner is a fullstack Next.js 14 e-commerce store covering the full retail flow — product catalog, cart, checkout, and an admin dashboard for managing the store.",
+    businessProblem:
+      "Built to practice a complete, production-shaped e-commerce stack end to end: server-rendered storefront, image handling, payments, and an admin side, not just a static product listing.",
+    solution:
+      "Built a server-rendered (SSR) storefront with server-side pagination, product image uploads via Cloudinary with blurred placeholders, a React Hook Form-driven checkout, PayPal integration (with Stripe planned), and an admin dashboard for managing products and orders — styled with Tailwind CSS, DaisyUI, and shadcn/ui, in TypeScript throughout.",
+    features: [
+      "Product catalog with server-side pagination",
+      "Cart and checkout flow",
+      "PayPal payment integration (Stripe planned)",
+      "Admin dashboard for product/order management",
+      "Cloudinary-backed image uploads with blurred placeholders",
+      "SEO-friendly server-side rendering",
+    ],
+    architecture: ["Next.js 14 (App Router)", "MongoDB", "Cloudinary", "React Hook Form", "Tailwind CSS + DaisyUI + shadcn/ui"],
+    techStack: ["Next.js", "TypeScript", "MongoDB", "Cloudinary", "Tailwind CSS"],
+    businessValue: [],
+    industry: "E-commerce",
+    liveUrl: "https://fashion-corner.vercel.app",
+    githubUrl: "https://github.com/abdullahallakib/Fashion-Corner-Next.js-Ecommerce",
+  },
+  {
+    kind: "portfolio",
+    id: "w4",
+    title: "Natours",
+    slug: "natours",
+    excerpt: "A full-stack tour booking application with server-rendered pages, JWT authentication, and Stripe checkout.",
+    coverImage: "/images/portfolio/natours.jpg",
+    gallery: ["/images/portfolio/natours.jpg"],
+    author: authorReal,
+    categories: [{ id: "cat-web", name: "Web Development", slug: "web-development" }],
+    tags: [{ id: "tag-travel", name: "Travel & Booking", slug: "travel-booking" }, { id: "tag-backend", name: "Backend", slug: "backend" }],
+    status: "published",
+    featured: false,
+    publishedAt: "2026-08-15T00:00:00.000Z",
+    description:
+      "Natours is a full-stack tour booking application built with Node.js, Express, and MongoDB, with server-rendered pages and Stripe-powered checkout.",
+    businessProblem:
+      "Built to practice a classic full-stack, server-rendered web app end to end — RESTful API design, authentication, payments, and image handling — without a frontend framework in the loop.",
+    solution:
+      "Built a RESTful API in Express backed by MongoDB/Mongoose, server-rendered views with Pug, JWT-based authentication, Stripe checkout for tour bookings, and image upload/processing via Multer and Sharp — hardened with Helmet, rate limiting, and Mongo sanitization middleware.",
+    features: [
+      "Tour browsing and booking flow",
+      "JWT-based user authentication",
+      "Stripe checkout for bookings",
+      "Image upload and processing (Multer + Sharp)",
+      "Server-rendered views with Pug",
+      "Security hardening (Helmet, rate limiting, Mongo sanitization, HPP)",
+    ],
+    architecture: ["Node.js + Express", "MongoDB + Mongoose", "Pug (server-rendered views)", "Stripe API"],
+    techStack: ["Node.js", "Express", "MongoDB", "Mongoose", "Stripe"],
+    businessValue: [],
+    industry: "Web App",
+    liveUrl: "https://natours-company.vercel.app",
+    githubUrl: "https://github.com/abdullahallakib/natours",
+  },
+  {
+    kind: "portfolio",
+    id: "w5",
+    title: "Bank Transaction System",
+    slug: "bank-transaction-system",
+    excerpt: "A PERN-stack bank management system for handling customer and employee transactions, with a PostgreSQL/PL-SQL backend.",
+    coverImage: "/images/portfolio/bank-transaction-system.jpg",
+    gallery: ["/images/portfolio/bank-transaction-system.jpg"],
+    author: authorReal,
+    categories: [{ id: "cat-web", name: "Web Development", slug: "web-development" }],
+    tags: [{ id: "tag-fintech", name: "Fintech", slug: "fintech" }, { id: "tag-pern", name: "PERN Stack", slug: "pern-stack" }],
+    status: "published",
+    featured: false,
+    publishedAt: "2026-08-15T00:00:00.000Z",
+    description:
+      "A bank management application for handling customer and employee records and transactions, built on the PERN stack (PostgreSQL, Express, React, Node.js).",
+    businessProblem:
+      "Built to practice relational database design (including PL/SQL procedures) and a RESTful API on top of it, paired with a React frontend — the kind of data-integrity-first backend work banking systems require.",
+    solution:
+      "Built a RESTful API in Node.js/Express against a PostgreSQL database using PL/SQL procedures for core banking operations, with a React and Bootstrap frontend for managing customers, employees, and transactions.",
+    features: [
+      "Customer and employee record management",
+      "Transaction handling against a relational schema",
+      "PL/SQL procedures for core banking operations",
+      "RESTful API built with Express",
+    ],
+    architecture: ["Node.js + Express (REST API)", "PostgreSQL + PL/SQL", "React + Bootstrap frontend"],
+    techStack: ["React", "Node.js", "Express", "PostgreSQL"],
+    businessValue: [],
+    industry: "Web App",
+    githubUrl: "https://github.com/abdullahallakib/Bank-Transaction-System",
+  },
+  {
+    kind: "portfolio",
+    id: "w6",
+    title: "Crime24 TV Portal",
+    slug: "crime24-tv-portal",
+    excerpt: "A multi-page static crime news and media portal covering news, video, interviews, and regional crime coverage.",
+    coverImage: "/images/portfolio/crime24-tv-portal.jpg",
+    gallery: ["/images/portfolio/crime24-tv-portal.jpg"],
+    author: authorReal,
+    categories: [{ id: "cat-web", name: "Web Development", slug: "web-development" }],
+    tags: [{ id: "tag-media", name: "Media & News", slug: "media-news" }],
+    status: "published",
+    featured: false,
+    publishedAt: "2026-08-15T00:00:00.000Z",
+    description:
+      "Crime24 TV Portal is a multi-page static website for a crime news and media outlet, organized around news, videos, interviews, regional coverage, and legal analysis.",
+    businessProblem:
+      "Built to practice structuring a large, multi-section content site by hand with plain HTML/CSS/JS — navigation, reusable partials, and content organization at scale — before introducing a framework.",
+    solution:
+      "Built a static, multi-page site with Bootstrap for layout, organized into dedicated sections for crime types, regional coverage, video archives, interviews, legal analysis, and a confidential crime-report submission form, with reusable navbar/footer partials.",
+    features: [
+      "Multi-section content structure (news, crimes, regions, videos, interviews, analysis)",
+      "Crime report submission form",
+      "Reusable navbar/footer HTML partials",
+      "Responsive layout with Bootstrap",
+    ],
+    architecture: ["Static HTML/CSS/JS", "Bootstrap"],
+    techStack: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    businessValue: [],
+    industry: "Other",
+    githubUrl: "https://github.com/abdullahallakib/crime24tv-portal",
+  },
+];
+
+
+/*
+Previous (placeholder/sample) portfolio content — kept for reference, not active.
+To restore, rename this block's export and remove the block comment markers.
+
+import type { PortfolioProject as _PortfolioProject } from "@/types/content";
+
 const authorNexus = {
   id: "p2",
   name: "Nusrat Jahan Prova",
@@ -11,7 +265,7 @@ const authorNexus = {
 const img = (seed: string, n: number, w = 1200, h = 800) =>
   `https://picsum.photos/seed/${seed}-${n}/${w}/${h}`;
 
-export const portfolioProjects: PortfolioProject[] = [
+const _oldPortfolioProjects: _PortfolioProject[] = [
   {
     kind: "portfolio",
     id: "pf1",
@@ -568,3 +822,4 @@ export const portfolioProjects: PortfolioProject[] = [
     githubUrl: "https://github.com/digonto-nexus/proppulse-valuation",
   },
 ];
+*/

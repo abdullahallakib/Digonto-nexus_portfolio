@@ -22,7 +22,7 @@ export default async function ResourcesPage() {
       <div className="mt-6 max-w-2xl">
         <h1 className="text-h1 font-semibold tracking-tight">Resources</h1>
         <p className="mt-4 text-muted-foreground">
-          Guides and reference material pulled from our most-read blog posts and case studies — a starting point if you're early in evaluating an AI or software project.
+          Guides and reference material pulled from our most-read blog posts and case studies — a starting point if you&apos;re early in evaluating an AI or software project.
         </p>
       </div>
 

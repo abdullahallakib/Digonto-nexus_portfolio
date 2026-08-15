@@ -6,6 +6,16 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import type { Testimonial } from "@/types/testimonials";
 
+function initials(name: string) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
+
 export function TestimonialCarousel({ testimonials }: { testimonials: Testimonial[] }) {
   const [index, setIndex] = React.useState(0);
   const current = testimonials[index];
@@ -13,6 +23,7 @@ export function TestimonialCarousel({ testimonials }: { testimonials: Testimonia
 
   const next = () => setIndex((i) => (i + 1) % testimonials.length);
   const prev = () => setIndex((i) => (i - 1 + testimonials.length) % testimonials.length);
+  const meta = [current.authorTitle, current.authorCompany].filter(Boolean).join(", ");
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col items-center gap-8 text-center">
@@ -26,17 +37,15 @@ export function TestimonialCarousel({ testimonials }: { testimonials: Testimonia
           transition={{ duration: 0.3 }}
           className="flex flex-col items-center gap-6"
         >
-          <p className="text-balance text-h3 font-medium leading-snug">&ldquo;{current.quote}&rdquo;</p>
+          <p className="text-balance text-lg font-medium leading-relaxed sm:text-xl">&ldquo;{current.quote}&rdquo;</p>
           <div className="flex items-center gap-3">
             <Avatar>
               <AvatarImage src={current.authorAvatar} alt={current.authorName} />
-              <AvatarFallback>{current.authorName[0]}</AvatarFallback>
+              <AvatarFallback>{initials(current.authorName)}</AvatarFallback>
             </Avatar>
             <div className="text-left">
               <p className="text-sm font-semibold">{current.authorName}</p>
-              <p className="text-xs text-muted-foreground">
-                {current.authorTitle}, {current.authorCompany}
-              </p>
+              {meta && <p className="text-xs text-muted-foreground">{meta}</p>}
             </div>
           </div>
         </motion.div>

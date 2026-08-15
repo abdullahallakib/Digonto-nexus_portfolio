@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
         <h2 className="mt-10 text-h3 font-semibold">2. How We Use Your Information</h2>
         <p className="mt-3 text-foreground/90">
           We use the information we collect to respond to inquiries, process job applications, send newsletter
-          content you've subscribed to, improve our website, and comply with legal obligations. We do not sell your
+          content you&apos;ve subscribed to, improve our website, and comply with legal obligations. We do not sell your
           personal information to third parties.
         </p>
 

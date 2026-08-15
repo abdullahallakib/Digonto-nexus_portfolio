@@ -17,7 +17,7 @@ npm run seed                 # seeds MongoDB Atlas with demo content (12 portfol
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open https://digonto-nexus-portfolio-leyq-g89agcay1-digonto-nexus.vercel.app/
 
 ## Environment Variables
 See `.env.example` for the full list. At minimum you need `MONGODB_URI` to run the seed script and

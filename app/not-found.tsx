@@ -6,9 +6,9 @@ export default function NotFound() {
   return (
     <div className="container-nexus flex min-h-[70vh] flex-col items-center justify-center gap-6 text-center">
       <p className="font-mono text-sm text-primary">404</p>
-      <h1 className="text-h1 font-semibold tracking-tight">This page doesn't exist.</h1>
+      <h1 className="text-h1 font-semibold tracking-tight">This page doesn&apos;t exist.</h1>
       <p className="max-w-md text-muted-foreground">
-        The page you're looking for may have moved or no longer exists. Let's get you back on track.
+        The page you&apos;re looking for may have moved or no longer exists. Let&apos;s get you back on track.
       </p>
       <Button asChild size="lg">
         <Link href="/">

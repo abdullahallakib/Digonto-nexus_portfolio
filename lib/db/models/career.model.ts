@@ -16,6 +16,7 @@ export interface JobDocument extends Document {
   salaryRange?: { min: number; max: number; currency: string };
   status: "open" | "closed" | "draft";
   closingDate?: Date;
+  seo?: Record<string, unknown>;
 }
 
 const JobSchema = new Schema<JobDocument>(

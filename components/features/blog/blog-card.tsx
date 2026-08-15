@@ -4,7 +4,6 @@ import { Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import type { BlogPost } from "@/types/content";
-import { formatDate } from "@/lib/utils";
 
 export function BlogCard({ post }: { post: BlogPost }) {
   return (

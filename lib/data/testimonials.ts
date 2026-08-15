@@ -1,84 +1,41 @@
 import type { Testimonial } from "@/types/testimonials";
 
+// Sample/early client feedback. Replace with verified reviews as they come in —
+// no company, title, or "verified" status is shown unless it's actually known to be true.
 export const testimonials: Testimonial[] = [
   {
     id: "t1",
     quote:
-      "Digonto Nexus rebuilt our claims workflow around an AI triage layer in twelve weeks. Our review team now clears cases 3x faster without adding headcount.",
-    authorName: "Michael Andresen",
-    authorTitle: "VP of Operations",
-    authorCompany: "Northbridge Insurance Group",
-    authorAvatar: "https://i.pravatar.cc/200?img=60",
+      "শুরুতে আমার requirement ঠিকমতো বুঝবে কিনা এটা নিয়ে একটু চিন্তায় ছিলাম। কিন্তু কয়েকবার কথা বলার পর ওরা বেশ ভালোভাবে বুঝে নেয়। কাজের মাঝখানে কিছু change বলেছিলাম, সেগুলোও ঠিক করে দিয়েছে। সব মিলিয়ে কাজটা নিয়ে আমি happy.",
+    authorName: "Tanvir Ahmed",
     featured: true,
   },
   {
     id: "t2",
     quote:
-      "They didn't just integrate an LLM into our product — they helped us figure out which features actually needed one. That judgment saved us months.",
-    authorName: "Priya Nataraj",
-    authorTitle: "Head of Product",
-    authorCompany: "Fieldstack Logistics",
-    authorAvatar: "https://i.pravatar.cc/200?img=32",
+      "Websiteটা হাতে পাওয়ার পর যেটা ভালো লেগেছে, designটা সুন্দর হওয়ার পাশাপাশি ব্যবহার করতেও সহজ। একটা সময় কিছু ছোট issue পেয়েছিলাম, জানালে ওরা আবার দেখে ঠিক করে দিয়েছে। Team-এর response ভালো ছিল।",
+    authorName: "Saif Rahman",
     featured: true,
   },
   {
     id: "t3",
     quote:
-      "Our support deflection went from 12% to 47% after launching the RAG-based assistant Digonto Nexus built on our documentation.",
-    authorName: "Daniel Osei",
-    authorTitle: "Director of Customer Support",
-    authorCompany: "Vantage Cloud",
-    authorAvatar: "https://i.pravatar.cc/200?img=68",
+      "আমি technical মানুষ না, তাই অনেক কিছু বুঝতাম না। ওরা প্রতিটা বিষয় সহজ করে বুঝিয়েছে এবং আমার প্রয়োজন অনুযায়ী solution দিয়েছে। বিশেষ করে পরে কোনো পরিবর্তন দরকার হলে যোগাযোগ করতে পারাটা ভালো লেগেছে।",
+    authorName: "Nusrat Jahan",
     featured: true,
   },
   {
     id: "t4",
     quote:
-      "The dashboard they built replaced four separate spreadsheets our finance team was reconciling by hand every week. It just works now.",
-    authorName: "Laura Fitzgerald",
-    authorTitle: "CFO",
-    authorCompany: "Harborline Retail",
-    authorAvatar: "https://i.pravatar.cc/200?img=25",
+      "Digonto Nexus-এর সাথে কাজ করার experience ভালো ছিল। কাজ শুরু করার আগে কী কী লাগবে সেটা clear করে নিয়েছিল, তাই পরে তেমন confusion হয়নি। কিছু জিনিস নিয়ে কয়েকবার feedback দিয়েছি, ওরা সেটা consider করেছে। Overall ভালো কাজ করেছে।",
+    authorName: "Mahin Chowdhury",
     featured: true,
   },
   {
     id: "t5",
     quote:
-      "Enterprise security review was our biggest blocker with prior vendors. Digonto Nexus came in with SOC 2-ready architecture from day one.",
-    authorName: "James Whitfield",
-    authorTitle: "CISO",
-    authorCompany: "Meridian Health Systems",
-    authorAvatar: "https://i.pravatar.cc/200?img=59",
-    featured: false,
-  },
-  {
-    id: "t6",
-    quote:
-      "We went from prototype to a production multi-tenant SaaS product in under six months, with billing and RBAC handled correctly from the start.",
-    authorName: "Aisha Bello",
-    authorTitle: "Co-founder & CEO",
-    authorCompany: "Ledgerly",
-    authorAvatar: "https://i.pravatar.cc/200?img=41",
-    featured: false,
-  },
-  {
-    id: "t7",
-    quote:
-      "Their agent architecture cut our manual data-entry backlog by 80% in the first month post-launch, with a clean audit trail our compliance team loves.",
-    authorName: "Tomás Herrera",
-    authorTitle: "Head of Operations",
-    authorCompany: "Cascade Freight",
-    authorAvatar: "https://i.pravatar.cc/200?img=15",
-    featured: false,
-  },
-  {
-    id: "t8",
-    quote:
-      "Every sprint shipped exactly what was promised, on the date it was promised. That predictability alone was worth the engagement.",
-    authorName: "Emily Sato",
-    authorTitle: "VP Engineering",
-    authorCompany: "Brightpath Learning",
-    authorAvatar: "https://i.pravatar.cc/200?img=29",
-    featured: false,
+      "I had a good experience working with the Digonto Nexus team. They were easy to communicate with and took my feedback seriously. There were a few changes during the project, but they handled them without making things complicated. Overall, I'm happy with the result.",
+    authorName: "Samiul Hasan",
+    featured: true,
   },
 ];

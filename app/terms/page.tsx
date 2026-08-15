@@ -25,7 +25,7 @@ export default function TermsPage() {
 
         <h2 className="mt-10 text-h3 font-semibold">2. Use of the Website</h2>
         <p className="mt-3 text-foreground/90">
-          This website is provided for informational purposes about Digonto Nexus's services, portfolio, and career
+          This website is provided for informational purposes about Digonto Nexus&apos;s services, portfolio, and career
           opportunities. You agree not to misuse the site, including attempting to gain unauthorized access to any
           part of it, submitting false information through our forms, or using automated means to scrape content
           without permission.
@@ -46,7 +46,7 @@ export default function TermsPage() {
 
         <h2 className="mt-10 text-h3 font-semibold">5. Limitation of Liability</h2>
         <p className="mt-3 text-foreground/90">
-          The website and its content are provided "as is" without warranties of any kind. Digonto Nexus is not
+          The website and its content are provided &quot;as is&quot; without warranties of any kind. Digonto Nexus is not
           liable for any damages arising from your use of, or inability to use, this website.
         </p>
 

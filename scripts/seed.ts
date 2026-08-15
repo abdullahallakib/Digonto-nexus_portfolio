@@ -45,19 +45,19 @@ async function seed() {
   console.log(`Seeded ${testimonials.length} testimonials.`);
 
   for (const post of blogPosts) {
-    const { author, categories, tags, ...rest } = post;
+    const { author: _author, categories: _categories, tags: _tags, ...rest } = post;
     await BlogPost.findOneAndUpdate({ slug: post.slug }, { ...rest }, { upsert: true, new: true });
   }
   console.log(`Seeded ${blogPosts.length} blog posts.`);
 
   for (const cs of caseStudies) {
-    const { author, categories, tags, ...rest } = cs;
+    const { author: _author, categories: _categories, tags: _tags, ...rest } = cs;
     await CaseStudy.findOneAndUpdate({ slug: cs.slug }, { ...rest }, { upsert: true, new: true });
   }
   console.log(`Seeded ${caseStudies.length} case studies.`);
 
   for (const project of portfolioProjects) {
-    const { author, categories, tags, ...rest } = project;
+    const { author: _author, categories: _categories, tags: _tags, ...rest } = project;
     await PortfolioProject.findOneAndUpdate({ slug: project.slug }, { ...rest }, { upsert: true, new: true });
   }
   console.log(`Seeded ${portfolioProjects.length} portfolio projects.`);

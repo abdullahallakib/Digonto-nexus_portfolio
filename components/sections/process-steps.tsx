@@ -21,7 +21,7 @@ export function ProcessSteps() {
       className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5"
     >
       {steps.map((step, i) => (
-        <motion.div key={step.title} variants={staggerItem} className="relative flex flex-col gap-3 rounded-xl border border-border bg-card p-6">
+        <motion.div key={step.title} variants={staggerItem} className="card-hover relative flex flex-col gap-3 rounded-xl border border-border bg-card p-6">
           <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
           <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <step.icon className="h-5 w-5" />

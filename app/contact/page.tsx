@@ -22,9 +22,9 @@ export default function ContactPage() {
     <div className="container-nexus py-16">
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Contact", href: "/contact" }]} />
       <div className="mt-6 max-w-2xl">
-        <h1 className="text-h1 font-semibold tracking-tight">Let's talk about your project</h1>
+        <h1 className="text-h1 font-semibold tracking-tight">Let&apos;s talk about your project</h1>
         <p className="mt-4 text-muted-foreground">
-          Tell us what you're building. We'll follow up within one business day with next steps.
+          Tell us what you&apos;re building. We&apos;ll follow up within one business day with next steps.
         </p>
       </div>
 

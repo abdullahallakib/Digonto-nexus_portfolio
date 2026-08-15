@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { StatsBand } from "@/components/sections/stats-band";
 import { CtaSection } from "@/components/sections/cta-section";

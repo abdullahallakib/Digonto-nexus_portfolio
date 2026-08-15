@@ -1,7 +1,7 @@
-import type { Variants, Transition } from "framer-motion";
+import type { Variants, Easing } from "framer-motion";
 
-export const easeOut: Transition["ease"] = [0.16, 1, 0.3, 1];
-export const easeInOut: Transition["ease"] = [0.65, 0, 0.35, 1];
+export const easeOut: Easing = [0.16, 1, 0.3, 1];
+export const easeInOut: Easing = [0.65, 0, 0.35, 1];
 
 export const durations = {
   micro: 0.15,
