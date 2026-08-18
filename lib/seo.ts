@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/constants";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS } from "@/lib/constants";
 import type { SeoFields } from "@/types/content";
 
 interface BuildMetadataInput {
@@ -51,12 +51,8 @@ export function organizationJsonLd() {
     name: SITE_NAME,
     description: SITE_TAGLINE,
     url: SITE_URL,
-    logo: `${SITE_URL}/logo.svg`,
-    sameAs: [
-      "https://www.linkedin.com/company/digonto-nexus",
-      "https://github.com/digonto-nexus",
-      "https://x.com/digontonexus",
-    ],
+    logo: `${SITE_URL}/images/logo.png`,
+    sameAs: Object.values(SOCIAL_LINKS),
   };
 }
 

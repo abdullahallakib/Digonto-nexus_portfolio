@@ -1,12 +1,10 @@
 export { Hero } from "./hero";
-export { TrustedCompanies } from "./trusted-companies";
 export { ServicesGrid } from "./services-grid";
 export { IndustriesGrid } from "./industries-grid";
 export { PortfolioPreview } from "./portfolio-preview";
 export { CaseStudiesPreview } from "./case-studies-preview";
 export { TechStackMarquee } from "./tech-stack-marquee";
 export { ProcessSteps } from "./process-steps";
-export { StatsBand } from "./stats-band";
 export { TestimonialCarousel } from "./testimonial-carousel";
 export { FaqSection } from "./faq-section";
 export { CtaSection } from "./cta-section";

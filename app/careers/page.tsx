@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { CareersExplorer } from "@/components/features/careers/careers-explorer";
-import { StatsBand } from "@/components/sections/stats-band";
 import { getOpenJobs, getDepartments } from "@/lib/fetchers/careers";
 import { buildMetadata } from "@/lib/seo";
 
@@ -32,10 +31,6 @@ export default async function CareersPage() {
           We&apos;re a remote-first team of engineers, designers, and AI specialists building production systems for real
           businesses. {jobs.length} roles open right now.
         </p>
-      </div>
-
-      <div className="mt-16">
-        <StatsBand />
       </div>
 
       <section className="mt-16">

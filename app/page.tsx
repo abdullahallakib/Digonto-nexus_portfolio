@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
-import { TrustedCompanies } from "@/components/sections/trusted-companies";
+import { WhyUs } from "@/components/sections/why-us";
 import { ServicesGrid } from "@/components/sections/services-grid";
 import { IndustriesGrid } from "@/components/sections/industries-grid";
 import { PortfolioPreview } from "@/components/sections/portfolio-preview";
-import { CaseStudiesPreview } from "@/components/sections/case-studies-preview";
 import { TechStackMarquee } from "@/components/sections/tech-stack-marquee";
 import { ProcessSteps } from "@/components/sections/process-steps";
-import { StatsBand } from "@/components/sections/stats-band";
 import { TestimonialCarousel } from "@/components/sections/testimonial-carousel";
 import { FaqSection } from "@/components/sections/faq-section";
 import { CtaSection } from "@/components/sections/cta-section";
 import { getAllServices } from "@/lib/fetchers/services";
 import { getAllIndustries } from "@/lib/fetchers/services";
 import { getFeaturedPortfolioProjects } from "@/lib/fetchers/portfolio";
-import { getFeaturedCaseStudies } from "@/lib/fetchers/case-studies";
 import { getFeaturedTestimonials } from "@/lib/fetchers/testimonials";
 import { buildMetadata } from "@/lib/seo";
 import { SITE_TAGLINE } from "@/lib/constants";
@@ -33,18 +30,25 @@ const faqItems = [
 ];
 
 export default async function HomePage() {
-  const [services, industries, projects, caseStudies, testimonials] = await Promise.all([
+  const [services, industries, projects, testimonials] = await Promise.all([
     getAllServices(),
     getAllIndustries(),
     getFeaturedPortfolioProjects(3),
-    getFeaturedCaseStudies(2),
     getFeaturedTestimonials(6),
   ]);
 
   return (
     <>
       <Hero />
-      <TrustedCompanies />
+
+      <section className="border-y border-border bg-secondary/20 py-24">
+        <div className="container-nexus">
+          <SectionHeading eyebrow="Why Digonto Nexus" title="Engineering judgment, applied honestly" description="What working with us actually looks like, day to day." />
+          <div className="mt-12">
+            <WhyUs />
+          </div>
+        </div>
+      </section>
 
       <section className="container-nexus py-24">
         <SectionHeading eyebrow="Services" title="Everything from first prototype to production scale" description="Twelve focused services across AI development, custom software, and cloud infrastructure." />
@@ -53,12 +57,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-secondary/20 py-24">
-        <div className="container-nexus">
-          <SectionHeading eyebrow="Industries" title="Built for the industries where AI actually matters" description="Domain-specific experience across regulated and operationally complex sectors." />
-          <div className="mt-12">
-            <IndustriesGrid industries={industries} />
-          </div>
+      <section className="container-nexus py-24">
+        <SectionHeading eyebrow="Industries" title="Built for the industries where AI actually matters" description="Domain-specific experience across regulated and operationally complex sectors." />
+        <div className="mt-12">
+          <IndustriesGrid industries={industries} />
         </div>
       </section>
 
@@ -69,15 +71,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-secondary/20 py-24">
-        <div className="container-nexus">
-          <SectionHeading eyebrow="Case Studies" title="Outcomes, not just deliverables" description="Measurable results from real engagements across our client portfolio." />
-          <div className="mt-12">
-            <CaseStudiesPreview caseStudies={caseStudies} />
-          </div>
-        </div>
-      </section>
-
       <TechStackMarquee />
 
       <section className="container-nexus py-24">
@@ -85,10 +78,6 @@ export default async function HomePage() {
         <div className="mt-12">
           <ProcessSteps />
         </div>
-      </section>
-
-      <section className="container-nexus pb-24">
-        <StatsBand />
       </section>
 
       {testimonials.length > 0 && (

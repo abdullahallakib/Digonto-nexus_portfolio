@@ -2,15 +2,13 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants";
 import { getAllBlogPosts } from "@/lib/fetchers/blog";
 import { getAllPortfolioProjects } from "@/lib/fetchers/portfolio";
-import { getAllCaseStudies } from "@/lib/fetchers/case-studies";
 import { getOpenJobs } from "@/lib/fetchers/careers";
 import { getAllServices } from "@/lib/fetchers/services";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, projects, caseStudies, jobs, services] = await Promise.all([
+  const [posts, projects, jobs, services] = await Promise.all([
     getAllBlogPosts(),
     getAllPortfolioProjects(),
-    getAllCaseStudies(),
     getOpenJobs(),
     getAllServices(),
   ]);
@@ -21,7 +19,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/services",
     "/industries",
     "/portfolio",
-    "/case-studies",
     "/blog",
     "/resources",
     "/about",
@@ -57,13 +54,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  const caseStudyRoutes: MetadataRoute.Sitemap = caseStudies.map((c) => ({
-    url: `${SITE_URL}/case-studies/${c.slug}`,
-    lastModified: new Date(c.updatedAt ?? c.publishedAt),
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
-
   const jobRoutes: MetadataRoute.Sitemap = jobs.map((j) => ({
     url: `${SITE_URL}/careers/${j.slug}`,
     lastModified: new Date(j.postedAt),
@@ -71,5 +61,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...blogRoutes, ...portfolioRoutes, ...caseStudyRoutes, ...jobRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes, ...portfolioRoutes, ...jobRoutes];
 }

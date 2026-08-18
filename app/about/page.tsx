@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { StatsBand } from "@/components/sections/stats-band";
 import { CtaSection } from "@/components/sections/cta-section";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { getAboutPageTeam } from "@/lib/fetchers/team";
@@ -35,10 +34,6 @@ export default async function AboutPage() {
           systems and custom software for mid-market and enterprise teams — from AI agents and RAG pipelines to
           full SaaS platforms — with the engineering rigor those systems need to hold up long after launch day.
         </p>
-      </div>
-
-      <div className="mt-20">
-        <StatsBand />
       </div>
 
       <section className="mt-24">

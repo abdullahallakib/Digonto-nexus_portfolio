@@ -14,7 +14,7 @@ const serviceItems = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#F7EAF7]">
+    <section className="relative overflow-hidden bg-gradient-mesh">
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
         <div className="absolute right-0 top-24 h-96 w-96 rounded-full bg-accent/20 blur-3xl" />
@@ -30,7 +30,7 @@ export function Hero() {
         >
           <motion.span
             variants={staggerItem}
-            className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/70 px-4 py-1.5 text-xs font-medium text-slate-700 shadow-sm backdrop-blur"
+            className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/70 px-4 py-1.5 text-xs font-medium text-foreground shadow-sm backdrop-blur"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             AI &amp; Software Engineering Studio
@@ -38,7 +38,7 @@ export function Hero() {
 
           <motion.h1
             variants={staggerItem}
-            className="text-balance text-display font-semibold leading-[1.05] tracking-tight text-slate-900"
+            className="text-balance text-display font-semibold leading-[1.05] tracking-tight text-foreground"
           >
             Software Built to Last.{" "}
             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
@@ -48,7 +48,7 @@ export function Hero() {
 
           <motion.p
             variants={staggerItem}
-            className="max-w-lg text-balance text-body-lg text-slate-600"
+            className="max-w-lg text-balance text-body-lg text-muted-foreground"
           >
             Digonto Nexus designs, builds, and operates AI systems and custom
             software — from RAG pipelines to full SaaS platforms — for teams
@@ -65,7 +65,7 @@ export function Hero() {
               asChild
               size="lg"
               variant="outline"
-              className="border-slate-300 bg-white/70 text-slate-900 hover:bg-white hover:border-primary/40"
+              className="border-border bg-card/70 text-foreground hover:bg-card hover:border-primary/40"
             >
               <Link href="/portfolio">See Our Work</Link>
             </Button>
@@ -76,8 +76,8 @@ export function Hero() {
             className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3"
           >
             {serviceItems.map(({ icon: Icon, label }) => (
-              <div key={label} className="flex items-center gap-2 text-sm font-medium text-slate-700">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-primary shadow-sm">
+              <div key={label} className="flex items-center gap-2 text-sm font-medium text-foreground">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-card/80 text-primary shadow-sm">
                   <Icon className="h-4 w-4" />
                 </span>
                 {label}

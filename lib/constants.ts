@@ -15,22 +15,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Solutions", href: "/solutions" },
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
-  {
-    label: "Work",
-    href: "/portfolio",
-    children: [
-      {
-        label: "Portfolio",
-        href: "/portfolio",
-        description: "Selected products we've engineered end to end.",
-      },
-      {
-        label: "Case Studies",
-        href: "/case-studies",
-        description: "Outcomes and metrics from real engagements.",
-      },
-    ],
-  },
+  { label: "Work", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Careers", href: "/careers" },
@@ -45,7 +30,6 @@ export const FOOTER_LINKS = {
   ],
   work: [
     { label: "Portfolio", href: "/portfolio" },
-    { label: "Case Studies", href: "/case-studies" },
     { label: "Industries", href: "/industries" },
     { label: "Resources", href: "/resources" },
   ],
